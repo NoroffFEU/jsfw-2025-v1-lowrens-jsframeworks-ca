@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-warm: #f4f1ec;
+  --surface: #f8f5f0;
+  --fg: #2f3340;
+  --muted: #6f7482;
+  --border-soft: #d8d1c6;
+  --accent: #b85d3d;
+  --shadow-soft: 0 14px 40px rgba(47, 51, 64, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(184, 93, 61, 0.08), transparent 24rem), var(--bg-warm);
+  color: var(--fg);
+  font-family: var(--font-dm-sans), sans-serif;
+  min-height: 100vh;
+}
+
+* {
+  border-color: var(--border-soft);
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(184, 93, 61, 0.45);
+  outline-offset: 2px;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-dm-serif), serif;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .app-shell {
+    width: min(1100px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  .surface-card {
+    @apply rounded-[6px] border bg-surface shadow-soft;
+  }
+
+  .muted-copy {
+    color: var(--muted);
+  }
+}
